@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Maa Anusuiya Sports Complex</title>
+  <meta name="description" content="Admin dashboard for Maa Anusuiya Sports Complex." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon"><i data-lucide="trophy"></i></span>
+      <span><strong>Maa Anusuiya</strong><small>Admin Control</small></span>
+    </a>
+    <nav class="side-nav">
+      <a class="active" href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+      <a href="#bookings"><i data-lucide="calendar-check"></i>Bookings</a>
+      <a href="#admissions"><i data-lucide="clipboard-list"></i>Admissions</a>
+      <a href="#news"><i data-lucide="newspaper"></i>News</a>
+      <a href="#gallery"><i data-lucide="images"></i>Gallery</a>
+      <a href="#settings"><i data-lucide="settings"></i>Settings</a>
+    </nav>
+    <a class="view-site" href="index.html"><i data-lucide="external-link"></i>View Website</a>
+  </aside>
+
+  <main class="admin-main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div>
+        <p class="eyebrow">Premium Sports Academy</p>
+        <h1>Admin Dashboard</h1>
+      </div>
+      <div class="admin-profile">
+        <span>Admin</span>
+        <strong>MA</strong>
+      </div>
+    </header>
+
+    <section class="panel-section" id="dashboard">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <i data-lucide="users"></i>
+          <span>Total Admissions</span>
+          <strong id="totalAdmissions">0</strong>
+        </article>
+        <article class="stat-card">
+          <i data-lucide="calendar-days"></i>
+          <span>Cricket Bookings</span>
+          <strong id="totalBookings">0</strong>
+        </article>
+        <article class="stat-card">
+          <i data-lucide="activity"></i>
+          <span>Active Sports</span>
+          <strong>4</strong>
+        </article>
+        <article class="stat-card">
+          <i data-lucide="radio"></i>
+          <span>News Updates</span>
+          <strong id="totalNews">0</strong>
+        </article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="glass-card">
+          <div class="card-head">
+            <h2>Sport Enquiries</h2>
+            <span>Live mix</span>
+          </div>
+          <div class="sport-bars" id="sportBars"></div>
+        </article>
+        <article class="glass-card">
+          <div class="card-head">
+            <h2>Today Summary</h2>
+            <span id="todayDate"></span>
+          </div>
+          <ul class="summary-list" id="summaryList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel-section" id="bookings">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Cricket Slots</p>
+          <h2>Booking Management</h2>
+        </div>
+        <button class="btn danger" id="clearBookings"><i data-lucide="trash-2"></i>Clear Bookings</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Date</th><th>Time</th><th>Name</th><th>Phone</th><th>Status</th></tr></thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-section" id="admissions">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Students</p>
+          <h2>Admission Requests</h2>
+        </div>
+        <button class="btn danger" id="clearAdmissions"><i data-lucide="trash-2"></i>Clear Admissions</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Name</th><th>Sport</th><th>Phone</th><th>Age</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="admissionRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-section" id="news">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Daily Updates</p>
+          <h2>News Control</h2>
+        </div>
+      </div>
+      <div class="news-layout">
+        <form class="glass-card news-form" id="newsForm">
+          <label>Sport
+            <select id="newsSport" required>
+              <option>Cricket</option>
+              <option>Swimming</option>
+              <option>Rifle</option>
+              <option>Skating</option>
+            </select>
+          </label>
+          <label>Update
+            <textarea id="newsCopy" rows="4" placeholder="Write latest update..." required></textarea>
+          </label>
+          <button class="btn primary" type="submit"><i data-lucide="plus"></i>Add Update</button>
+        </form>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <section class="panel-section" id="gallery">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Gallery Health</p>
+          <h2>Sports Gallery Status</h2>
+        </div>
+      </div>
+      <div class="gallery-status">
+        <article><strong>Cricket</strong><span>5 Images Active</span></article>
+        <article><strong>Swimming</strong><span>5 Images Active</span></article>
+        <article><strong>Rifle Shooting</strong><span>5 Images Active</span></article>
+        <article><strong>Skating</strong><span>5 Images Active</span></article>
+      </div>
+    </section>
+
+    <section class="panel-section" id="settings">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Backup</p>
+          <h2>Website Data</h2>
+        </div>
+        <button class="btn primary" id="exportData"><i data-lucide="download"></i>Export JSON</button>
+      </div>
+      <div class="glass-card">
+        <p class="muted">This is a static admin panel. Data is stored in browser localStorage for demo/local use. For real production admin login, database, and server authentication can be added later.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
