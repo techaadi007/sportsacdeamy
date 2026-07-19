@@ -35,8 +35,9 @@
         <h1>Admin Dashboard</h1>
       </div>
       <div class="admin-profile">
-        <span>Admin</span>
+        <span id="adminEmailLabel">Admin</span>
         <strong>MA</strong>
+        <button class="icon-btn logout-btn" id="logoutBtn" type="button" aria-label="Logout"><i data-lucide="log-out"></i></button>
       </div>
     </header>
 
@@ -163,7 +164,7 @@
         <button class="btn primary" id="exportData"><i data-lucide="download"></i>Export JSON</button>
       </div>
       <div class="glass-card">
-        <p class="muted">This is a static admin panel. Data is stored in browser localStorage for demo/local use. For real production admin login, database, and server authentication can be added later.</p>
+        <p class="muted">This admin panel is protected with Supabase email/password login. Public website forms still save data to Supabase, while private admin data is visible only after login.</p>
       </div>
     </section>
   </main>

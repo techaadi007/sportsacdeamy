@@ -134,7 +134,7 @@ async function syncBookingsFromSupabase() {
   if (!db) return;
   const { data, error } = await db
     .from("cricket_bookings")
-    .select("booking_date, slot_id, slot_label, name, phone, created_at")
+    .select("booking_date, slot_id, slot_label, status")
     .gte("booking_date", formatDate(new Date()));
 
   if (error) {

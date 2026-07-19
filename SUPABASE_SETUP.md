@@ -20,16 +20,22 @@ Tables created:
 - `contact_messages`
 - `news_updates`
 
+Admin login:
+
+- Admin page: `admin-login.html`
+- Email: `maaanusiyasportscomplex007@gmail.com`
+- Password: Set this privately in Supabase before sharing with the client.
+
 Live data flow:
 
 - Admission form data saves to `admissions`.
 - Cricket booking data saves to `cricket_bookings`.
 - Contact form data saves to `contact_messages`.
 - Admin news saves to `news_updates`.
-- `admin.html` reads live data from Supabase.
+- `admin.html` reads live data from Supabase only after admin login.
 
-If you ever create a fresh Supabase project, run `supabase-schema.sql` once in the SQL Editor and then update `supabase-config.js` with that new project's URL and public publishable key.
+If you ever create a fresh Supabase project, replace `ADMIN_PASSWORD_HERE` inside `supabase-schema.sql`, then run it once in the SQL Editor. It creates the tables, RLS policies, and the admin auth user. Then update `supabase-config.js` with that new project's URL and public publishable key.
 
 Important: Do not put the `service_role` key in frontend code.
 
-For production security, add Supabase Auth login for `admin.html` and replace the demo public admin read policies with authenticated admin-only policies.
+For production security, change the default admin password after first login.

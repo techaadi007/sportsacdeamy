@@ -1,5 +1,6 @@
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+const ADMIN_EMAIL = "maaanusiyasportscomplex007@gmail.com";
 
 const defaultNews = [
   { sport: "Cricket", copy: "Net practice slots extended for evening batches with focused bowling machine drills.", createdAt: new Date().toISOString() },
@@ -40,6 +41,25 @@ function getDb() {
     state.db = window.supabase.createClient(config.url, config.anonKey);
   }
   return state.db;
+}
+
+async function requireAdminSession() {
+  const db = getDb();
+  if (!db) {
+    window.location.href = "admin-login.html";
+    return false;
+  }
+
+  const { data, error } = await db.auth.getSession();
+  const email = data?.session?.user?.email?.toLowerCase();
+  if (error || email !== ADMIN_EMAIL) {
+    await db.auth.signOut();
+    window.location.href = "admin-login.html";
+    return false;
+  }
+
+  $("#adminEmailLabel").textContent = email;
+  return true;
 }
 
 function showToast(message) {
@@ -246,14 +266,22 @@ function initEvents() {
   });
 
   $("#clearBookings").addEventListener("click", async () => {
-    if (!confirm("Clear local cricket bookings? Supabase rows should be deleted in Supabase dashboard for production safety.")) return;
+    if (getDb()) {
+      showToast("Supabase booking delete is disabled here for safety. Delete rows from Supabase dashboard.");
+      return;
+    }
+    if (!confirm("Clear local cricket bookings?")) return;
     localStorage.removeItem("mascCricketBookings");
     await reloadDashboard();
     showToast("Local bookings cleared.");
   });
 
   $("#clearAdmissions").addEventListener("click", async () => {
-    if (!confirm("Clear local admission requests? Supabase rows should be deleted in Supabase dashboard for production safety.")) return;
+    if (getDb()) {
+      showToast("Supabase admission delete is disabled here for safety. Delete rows from Supabase dashboard.");
+      return;
+    }
+    if (!confirm("Clear local admission requests?")) return;
     localStorage.removeItem("mascAdmissions");
     await reloadDashboard();
     showToast("Local admissions cleared.");
@@ -293,7 +321,7 @@ function initEvents() {
     if (!button) return;
     const db = getDb();
     if (db) {
-      showToast("Supabase news delete is disabled for public security. Delete rows from Supabase dashboard or add admin login.");
+      showToast("Supabase news delete is disabled here for safety. Delete rows from Supabase dashboard.");
       return;
     } else {
       const news = readStore("mascAdminNews", defaultNews);
@@ -321,10 +349,18 @@ function initEvents() {
     link.click();
     URL.revokeObjectURL(url);
   });
+
+  $("#logoutBtn").addEventListener("click", async () => {
+    const db = getDb();
+    if (db) await db.auth.signOut();
+    window.location.href = "admin-login.html";
+  });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
   if (window.lucide) lucide.createIcons();
+  const allowed = await requireAdminSession();
+  if (!allowed) return;
   initEvents();
   await reloadDashboard();
 });
