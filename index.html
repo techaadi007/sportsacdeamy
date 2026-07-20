@@ -42,45 +42,104 @@
     </nav>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=1600&q=70">
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-soccer-player-juggling-a-ball-4537-large.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-overlay"></div>
-      <div class="video-effects" aria-hidden="true">
-        <span class="video-aura"></span>
-        <span class="video-scan"></span>
-        <span class="video-noise"></span>
-        <span class="video-vignette"></span>
-      </div>
-      <div class="motion-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="sport-orbits" aria-hidden="true">
-        <span><i data-lucide="dumbbell"></i></span>
-        <span><i data-lucide="waves"></i></span>
-        <span><i data-lucide="target"></i></span>
-        <span><i data-lucide="timer"></i></span>
-      </div>
-      <div class="hero-content">
-        <p class="eyebrow hero-kicker">Premium Multi-Sport Academy</p>
-        <h1 class="hero-title">
-          <span>Welcome To</span>
-          <strong>Maa Anusuiya Sports Complex</strong>
-        </h1>
-        <p class="hero-subtitle">Train Hard. Play Smart. Become Champion.</p>
-        <div class="hero-actions">
-          <a class="btn primary magnetic" href="#admission"><i data-lucide="zap"></i>Join Now</a>
-          <a class="btn ghost magnetic" href="#sports"><i data-lucide="compass"></i>Explore Sports</a>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <article><strong data-count="500">0</strong><span>Total Students</span></article>
-        <article><strong data-count="500">0</strong><span>Active Players</span></article>
-        <article><strong data-count="7">0</strong><span>Sports Available</span></article>
-        <article><strong data-count="10">0</strong><span>Certified Coaches</span></article>
-      </div>
-    </section>
+<main>
+  <section class="hero" id="home">
 
+    <!-- Background Video -->
+    <video
+      class="hero-video"
+      id="heroVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      poster="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=1600&q=70">
+    </video>
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Effects -->
+    <div class="video-effects" aria-hidden="true">
+      <span class="video-aura"></span>
+      <span class="video-vignette"></span>
+      <!-- Scan & Noise CSS se disable karenge -->
+    </div>
+
+    <!-- Motion Lines -->
+    <div class="motion-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Floating Icons -->
+    <div class="sport-orbits" aria-hidden="true">
+      <span><i data-lucide="dumbbell"></i></span>
+      <span><i data-lucide="waves"></i></span>
+      <span><i data-lucide="target"></i></span>
+      <span><i data-lucide="timer"></i></span>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+
+      <p class="eyebrow hero-kicker">
+        Premium Multi-Sport Academy
+      </p>
+
+      <h1 class="hero-title">
+        <span>Welcome To</span>
+        <strong>Maa Anusuiya Sports Complex</strong>
+      </h1>
+
+      <p class="hero-subtitle">
+        Train Hard. Play Smart. Become Champion.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary magnetic" href="#admission">
+          <i data-lucide="zap"></i>
+          Join Now
+        </a>
+
+        <a class="btn ghost magnetic" href="#sports">
+          <i data-lucide="compass"></i>
+          Explore Sports
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+
+      <article>
+        <strong data-count="500">0</strong>
+        <span>Total Students</span>
+      </article>
+
+      <article>
+        <strong data-count="500">0</strong>
+        <span>Active Players</span>
+      </article>
+
+      <article>
+        <strong data-count="7">0</strong>
+        <span>Sports Available</span>
+      </article>
+
+      <article>
+        <strong data-count="10">0</strong>
+        <span>Certified Coaches</span>
+      </article>
+
+    </div>
+
+  </section>
+</main>
     <section class="section about-section" id="about">
       <div class="section-heading">
         <p class="eyebrow">About The Academy</p>
