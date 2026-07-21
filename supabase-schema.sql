@@ -194,7 +194,7 @@ begin
       'authenticated',
       'authenticated',
       'maaanusiyasportscomplex007@gmail.com',
-      crypt('@maaanusuiyasportscomplex007', gen_salt('bf')),
+      crypt('ADMIN_PASSWORD_HERE', gen_salt('bf')),
       now(),
       now(),
       '{"provider":"email","providers":["email"]}'::jsonb,
