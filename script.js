@@ -64,36 +64,165 @@ function fromLocalBookings(rows) {
   }, {});
 }
 
-const imageUrl = (id, width = 720, height = 520) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&h=${height}&q=65`;
-
 const galleryImages = [
-  { category: "cricket", sport: "Cricket", title: "Cricket Net Training", id: "photo-1531415074968-036ba1b575da", shape: "tall" },
-  { category: "cricket", sport: "Cricket", title: "Match Day Focus", id: "photo-1593341646782-e0b495cff86d" },
-  { category: "cricket", sport: "Cricket", title: "Bat And Ball", id: "photo-1624526267942-ab0ff8a3e972" },
-  { category: "cricket", sport: "Cricket", title: "Turf Practice", id: "photo-1540747913346-19e32dc3e97e", shape: "wide" },
-  { category: "cricket", sport: "Cricket", title: "Team Training", id: "photo-1629285483773-6b5cde2171d4" },
-  { category: "swimming", sport: "Swimming", title: "Lane Sprint", id: "photo-1530549387789-4c1017266635" },
-  { category: "swimming", sport: "Swimming", title: "Competition Pace", id: "photo-1519315901367-f34ff9154487", shape: "wide" },
-  { category: "swimming", sport: "Swimming", title: "Pool Training", id: "photo-1600965962324-9d7f2a46ef4b", shape: "tall" },
-  { category: "swimming", sport: "Swimming", title: "Stroke Control", id: "photo-1575429198097-0414ec08e8cd" },
-  { category: "swimming", sport: "Swimming", title: "Endurance Session", id: "photo-1517836357463-d25dfeac3438" },
-  { category: "rifle", sport: "Rifle Shooting", title: "Target Focus", id: "photo-1584719866406-c76ddee48493", shape: "wide" },
-  { category: "rifle", sport: "Rifle Shooting", title: "Precision Line", id: "photo-1508780709619-79562169bc64" },
-  { category: "rifle", sport: "Rifle Shooting", title: "Focus Session", id: "photo-1582213782179-e0d53f98f2ca", shape: "tall" },
-  { category: "rifle", sport: "Rifle Shooting", title: "Calm Aim", id: "photo-1517649763962-0c623066013b" },
-  { category: "rifle", sport: "Rifle Shooting", title: "Range Discipline", id: "photo-1593113598332-cd288d649433" },
-  { category: "skating", sport: "Skating", title: "Skating Practice", id: "photo-1569074187119-c87815b476da" },
-  { category: "skating", sport: "Skating", title: "Track Balance", id: "photo-1518407613690-d9fc990e795f", shape: "wide" },
-  { category: "skating", sport: "Skating", title: "Skating Gear", id: "photo-1573414008177-5e3b8b333b33" },
-  { category: "skating", sport: "Skating", title: "Speed Drill", id: "photo-1520045892732-304bc3ac5d8e", shape: "tall" },
-  { category: "skating", sport: "Skating", title: "Agility Run", id: "photo-1509395176047-4a66953fd231" }
-].map((item) => ({
-  ...item,
-  src: imageUrl(item.id, 720, item.shape === "tall" ? 920 : 560),
-  full: imageUrl(item.id, 1400, 950)
-}));
 
+  // Cricket
+  {
+    category: "cricket",
+    sport: "Cricket",
+    title: "Cricket Net Training",
+    src: "images/cricket.1.jpg",
+    full: "images/cricket1.jpg",
+    shape: "tall"
+  },
+  {
+    category: "cricket",
+    sport: "Cricket",
+    title: "Match Day Focus",
+    src: "images/cricket.2.jpg",
+    full: "images/cricket2.jpg"
+  },
+  {
+    category: "cricket",
+    sport: "Cricket",
+    title: "Bat And Ball",
+    src: "images/cricket.3.jpg",
+    full: "images/cricket3.jpg"
+  },
+  {
+    category: "cricket",
+    sport: "Cricket",
+    title: "Turf Practice",
+    src: "images/cricket.4.jpg",
+    full: "images/cricket4.jpg",
+    shape: "wide"
+  },
+  {
+    category: "cricket",
+    sport: "Cricket",
+    title: "Team Training",
+    src: "images/cricket.5.jpg",
+    full: "images/cricket5.jpg"
+  },
+
+  // Swimming
+  {
+    category: "swimming",
+    sport: "Swimming",
+    title: "Lane Sprint",
+    src: "images/sw.1.jpg",
+    full: "images/swimming1.jpg"
+  },
+  {
+    category: "swimming",
+    sport: "Swimming",
+    title: "Competition Pace",
+    src: "images/sw.2.jpg",
+    full: "images/swimming2.jpg",
+    shape: "wide"
+  },
+  {
+    category: "swimming",
+    sport: "Swimming",
+    title: "Pool Training",
+    src: "images/sw.3.jpg",
+    full: "images/swimming3.jpg",
+    shape: "tall"
+  },
+  {
+    category: "swimming",
+    sport: "Swimming",
+    title: "Stroke Control",
+    src: "images/sw.4.jpg",
+    full: "images/swimming4.jpg"
+  },
+  {
+    category: "swimming",
+    sport: "Swimming",
+    title: "Endurance Session",
+    src: "images/sw.5.jpg",
+    full: "images/swimming5.jpg"
+  },
+
+  // Rifle
+  {
+    category: "rifle",
+    sport: "Rifle Shooting",
+    title: "Target Focus",
+    src: "images/rifle-shooting.1.jpg",
+    full: "images/rifle1.jpg",
+    shape: "wide"
+  },
+  {
+    category: "rifle",
+    sport: "Rifle Shooting",
+    title: "Precision Line",
+    src:  "images/rifle-shooting.2.jpg",
+    full: "images/rifle2.jpg"
+  },
+  {
+    category: "rifle",
+    sport: "Rifle Shooting",
+    title: "Focus Session",
+    src:  "images/rifle-shooting.3.jpg",
+    full: "images/rifle3.jpg",
+    shape: "tall"
+  },
+  {
+    category: "rifle",
+    sport: "Rifle Shooting",
+    title: "Calm Aim",
+    src:  "images/rifle-shooting.4.jpg",
+    full: "images/rifle4.jpg"
+  },
+  {
+    category: "rifle",
+    sport: "Rifle Shooting",
+    title: "Range Discipline",
+    src: "images/rifle-shooting.5.jpg",
+    full: "images/rifle5.jpg"
+  },
+
+  // Skating
+  {
+    category: "skating",
+    sport: "Skating",
+    title: "Skating Practice",
+    src: "images/skates.1.jpg",
+    full: "images/skating1.jpg"
+  },
+  {
+    category: "skating",
+    sport: "Skating",
+    title: "Track Balance",
+    src: "images/skates.2.jpg",
+    full: "images/skating2.jpg",
+    shape: "wide"
+  },
+  {
+    category: "skating",
+    sport: "Skating",
+    title: "Skating Gear",
+    src: "images/skates.3.jpg",
+    full: "images/skating3.jpg"
+  },
+  {
+    category: "skating",
+    sport: "Skating",
+    title: "Speed Drill",
+    src: "images/skates.4.jpg",
+    full: "images/skating4.jpg",
+    shape: "tall"
+  },
+  {
+    category: "skating",
+    sport: "Skating",
+    title: "Agility Run",
+    src: "images/skates.5.jpg",
+    full: "images/skates.5.jpg"
+  }
+
+];
 function showToast(message) {
   const toast = $("#toast");
   toast.textContent = message;
