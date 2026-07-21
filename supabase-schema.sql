@@ -194,7 +194,7 @@ begin
       'authenticated',
       'authenticated',
       'maaanusiyasportscomplex007@gmail.com',
-      crypt('ADMIN_PASSWORD_HERE', gen_salt('bf')),
+     crypt('@maaanusuiyasportscomplex007', gen_salt('bf')),
       now(),
       now(),
       '{"provider":"email","providers":["email"]}'::jsonb,
@@ -208,7 +208,6 @@ begin
     update auth.users
     set
       encrypted_password = crypt('@maaanusuiyasportscomplex007', gen_salt('bf')),
-      email_confirmed_at = coalesce(email_confirmed_at, now()),
       confirmed_at = coalesce(confirmed_at, now()),
       raw_app_meta_data = '{"provider":"email","providers":["email"]}'::jsonb,
       raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb) || '{"name":"Maa Anusuiya Admin"}'::jsonb,
