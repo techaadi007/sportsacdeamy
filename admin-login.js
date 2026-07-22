@@ -1,4 +1,4 @@
-const ADMIN_EMAIL = "maaanusiyasportscomplex007@gmail.com";
+const ADMIN_EMAIL = "maaanusuiyasportscomplex007@gmail.com";
 const $ = (selector, scope = document) => scope.querySelector(selector);
 
 function getDb() {
