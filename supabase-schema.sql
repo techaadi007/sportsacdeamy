@@ -113,23 +113,23 @@ using (true);
 create policy "admin read admissions"
 on public.admissions for select
 to authenticated
-using (((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex007@gmail.com');
+using (((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex@gmail.com');
 
 create policy "admin read cricket bookings"
 on public.cricket_bookings for select
 to authenticated
-using (((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex007@gmail.com');
+using (((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex@gmail.com');
 
 create policy "admin read contact messages"
 on public.contact_messages for select
 to authenticated
-using (((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex007@gmail.com');
+using (((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex@gmail.com');
 
 create policy "admin insert news updates"
 on public.news_updates for insert
 to authenticated
 with check (
-  ((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex007@gmail.com'
+  ((select auth.jwt()) ->> 'email') = 'maaanusuiyasportscomplex@gmail.com'
   and
   sport in ('Cricket', 'Swimming', 'Rifle', 'Rifle Shooting', 'Skating')
   and length(trim(copy)) between 5 and 1000
@@ -166,7 +166,7 @@ declare
 begin
   select id into admin_user_id
   from auth.users
-  where email = 'maaanusuiyasportscomplex007@gmail.com'
+  where email = 'maaanusuiyasportscomplex@gmail.com'
   limit 1;
 
   if admin_user_id is null then
@@ -228,12 +228,12 @@ begin
   values (
     admin_user_id::text,
     admin_user_id,
-    jsonb_build_object('sub', admin_user_id::text, 'email', 'maaanusuiyasportscomplex007@gmail.com', 'email_verified', true, 'phone_verified', false),
+    jsonb_build_object('sub', admin_user_id::text, 'email', 'maaanusuiyasportscomplex@gmail.com', 'email_verified', true, 'phone_verified', false),
     'email',
     now(),
     now(),
     now(),
-    'maaanusuiyasportscomplex007@gmail.com'
+    'maaanusuiyasportscomplex@gmail.com'
   )
   on conflict (provider_id, provider) do update
   set
