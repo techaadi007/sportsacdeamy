@@ -1,4 +1,4 @@
-const ADMIN_EMAIL = "maaanusuiyasportscomplex007@gmail.com";
+const ADMIN_EMAIL = "maaanusiyasportscomplex007@gmail.com";
 const $ = (selector, scope = document) => scope.querySelector(selector);
 
 function getDb() {
@@ -29,6 +29,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const { data: sessionData } = await db.auth.getSession();
+  $("#adminEmail").value = ADMIN_EMAIL;
+  $("#adminEmail").readOnly = true;
   if (sessionData.session?.user?.email?.toLowerCase() === ADMIN_EMAIL) {
     window.location.href = "admin.html";
     return;
@@ -41,13 +43,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   $("#adminLoginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const email = $("#adminEmail").value.trim().toLowerCase();
+    const email = ADMIN_EMAIL;
     const password = $("#adminPassword").value;
 
-    if (email !== ADMIN_EMAIL) {
-      showToast("Only the official academy admin email can login.");
-      return;
-    }
 
     const button = event.currentTarget.querySelector("button[type='submit']");
     button.disabled = true;
