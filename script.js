@@ -2,19 +2,12 @@ const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function safeJsonParse(value, fallback) {
-  try {
-    return JSON.parse(value) || fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 const state = {
   selectedSlot: null,
-  bookings: safeJsonParse(localStorage.getItem("mascCricketBookings"), {}),
+  bookings: {},
   galleryFilter: "all",
   galleryImages: [],
+  photoAssets: [],
   lightboxIndex: 0,
   db: null
 };
@@ -31,6 +24,23 @@ function getDb() {
     state.db = window.supabase.createClient(config.url, config.anonKey);
   }
   return state.db;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function getWebsitePhotoUrl(photo) {
+  if (photo.storage_path) {
+    const db = getDb();
+    return db?.storage.from("website-photos").getPublicUrl(photo.storage_path).data.publicUrl || photo.image_url;
+  }
+  return photo.image_url;
 }
 
 function toCamelAdmission(row) {
@@ -68,153 +78,173 @@ const galleryImages = [
 
   // Cricket
   {
+    id: "gallery-cricket-net-training",
     category: "cricket",
     sport: "Cricket",
     title: "Cricket Net Training",
     src: "images/cricket.1.jpg",
-    full: "images/cricket1.jpg",
+    full: "images/cricket.1.jpg",
     shape: "tall"
   },
   {
+    id: "gallery-match-day-focus",
     category: "cricket",
     sport: "Cricket",
     title: "Match Day Focus",
     src: "images/cricket.2.jpg",
-    full: "images/cricket2.jpg"
+    full: "images/cricket.2.jpg"
   },
   {
+    id: "gallery-bat-and-ball",
     category: "cricket",
     sport: "Cricket",
     title: "Bat And Ball",
     src: "images/cricket.3.jpg",
-    full: "images/cricket3.jpg"
+    full: "images/cricket.3.jpg"
   },
   {
+    id: "gallery-turf-practice",
     category: "cricket",
     sport: "Cricket",
     title: "Turf Practice",
     src: "images/cricket.4.jpg",
-    full: "images/cricket4.jpg",
+    full: "images/cricket.4.jpg",
     shape: "wide"
   },
   {
+    id: "gallery-team-training",
     category: "cricket",
     sport: "Cricket",
     title: "Team Training",
     src: "images/cricket.5.jpg",
-    full: "images/cricket5.jpg"
+    full: "images/cricket.5.jpg"
   },
 
   // Swimming
   {
+    id: "gallery-lane-sprint",
     category: "swimming",
     sport: "Swimming",
     title: "Lane Sprint",
     src: "images/sw.1.jpg",
-    full: "images/swimming1.jpg"
+    full: "images/sw.1.jpg"
   },
   {
+    id: "gallery-competition-pace",
     category: "swimming",
     sport: "Swimming",
     title: "Competition Pace",
     src: "images/sw.2.jpg",
-    full: "images/swimming2.jpg",
+    full: "images/sw.2.jpg",
     shape: "wide"
   },
   {
+    id: "gallery-pool-training",
     category: "swimming",
     sport: "Swimming",
     title: "Pool Training",
     src: "images/sw.3.jpg",
-    full: "images/swimming3.jpg",
+    full: "images/sw.3.jpg",
     shape: "tall"
   },
   {
+    id: "gallery-stroke-control",
     category: "swimming",
     sport: "Swimming",
     title: "Stroke Control",
     src: "images/sw.4.jpg",
-    full: "images/swimming4.jpg"
+    full: "images/sw.4.jpg"
   },
   {
+    id: "gallery-endurance-session",
     category: "swimming",
     sport: "Swimming",
     title: "Endurance Session",
     src: "images/sw.5.jpg",
-    full: "images/swimming5.jpg"
+    full: "images/sw.5.jpg"
   },
 
   // Rifle
   {
+    id: "gallery-target-focus",
     category: "rifle",
     sport: "Rifle Shooting",
     title: "Target Focus",
     src: "images/rifle-shooting.1.jpg",
-    full: "images/rifle1.jpg",
+    full: "images/rifle-shooting.1.jpg",
     shape: "wide"
   },
   {
+    id: "gallery-precision-line",
     category: "rifle",
     sport: "Rifle Shooting",
     title: "Precision Line",
     src:  "images/rifle-shooting.2.jpg",
-    full: "images/rifle2.jpg"
+    full: "images/rifle-shooting.2.jpg"
   },
   {
+    id: "gallery-focus-session",
     category: "rifle",
     sport: "Rifle Shooting",
     title: "Focus Session",
     src:  "images/rifle-shooting.3.jpg",
-    full: "images/rifle3.jpg",
+    full: "images/rifle-shooting.3.jpg",
     shape: "tall"
   },
   {
+    id: "gallery-calm-aim",
     category: "rifle",
     sport: "Rifle Shooting",
     title: "Calm Aim",
     src:  "images/rifle-shooting.4.jpg",
-    full: "images/rifle4.jpg"
+    full: "images/rifle-shooting.4.jpg"
   },
   {
+    id: "gallery-range-discipline",
     category: "rifle",
     sport: "Rifle Shooting",
     title: "Range Discipline",
     src: "images/rifle-shooting.5.jpg",
-    full: "images/rifle5.jpg"
+    full: "images/rifle-shooting.5.jpg"
   },
 
   // Skating
   {
+    id: "gallery-skating-practice",
     category: "skating",
     sport: "Skating",
     title: "Skating Practice",
     src: "images/skates.1.jpg",
-    full: "images/skating1.jpg"
+    full: "images/skates.1.jpg"
   },
   {
+    id: "gallery-track-balance",
     category: "skating",
     sport: "Skating",
     title: "Track Balance",
     src: "images/skates.2.jpg",
-    full: "images/skating2.jpg",
+    full: "images/skates.2.jpg",
     shape: "wide"
   },
   {
+    id: "gallery-skating-gear",
     category: "skating",
     sport: "Skating",
     title: "Skating Gear",
     src: "images/skates.3.jpg",
-    full: "images/skating3.jpg"
+    full: "images/skates.3.jpg"
   },
   {
+    id: "gallery-speed-drill",
     category: "skating",
     sport: "Skating",
     title: "Speed Drill",
     src: "images/skates.4.jpg",
-    full: "images/skating4.jpg",
+    full: "images/skates.4.jpg",
     shape: "tall"
   },
   {
+    id: "gallery-agility-run",
     category: "skating",
     sport: "Skating",
     title: "Agility Run",
@@ -223,6 +253,70 @@ const galleryImages = [
   }
 
 ];
+
+async function loadWebsitePhotos() {
+  state.photoAssets = galleryImages.map((item) => ({ ...item }));
+  const db = getDb();
+  if (!db) return;
+
+  let data;
+  try {
+    const result = await db
+      .from("website_photos")
+      .select("id, title, category, alt_text, image_url, storage_path, sort_order, is_active")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+    if (result.error || !result.data?.length) return;
+    data = result.data;
+  } catch {
+    return;
+  }
+
+  const photoMap = new Map(data.map((photo) => [photo.id, photo]));
+  $$('[data-photo-slot]').forEach((image) => {
+    const photo = photoMap.get(image.dataset.photoSlot);
+    if (!photo) return;
+    image.src = getWebsitePhotoUrl(photo);
+    if (photo.alt_text) image.alt = photo.alt_text;
+  });
+
+  const categorySlugs = {
+    Cricket: "cricket",
+    Swimming: "swimming",
+    "Rifle Shooting": "rifle",
+    Skating: "skating"
+  };
+  state.photoAssets = galleryImages.map((item) => {
+    const photo = photoMap.get(item.id);
+    if (!photo) return { ...item };
+    const url = getWebsitePhotoUrl(photo);
+    return {
+      ...item,
+      title: photo.title,
+      sport: photo.category,
+      category: categorySlugs[photo.category] || item.category,
+      src: url,
+      full: url,
+      altText: photo.alt_text || photo.title
+    };
+  });
+  const existingGalleryIds = new Set(galleryImages.map((item) => item.id));
+  const extraGalleryPhotos = data
+    .filter((photo) => photo.id.startsWith("gallery-") && !existingGalleryIds.has(photo.id))
+    .map((photo) => {
+      const url = getWebsitePhotoUrl(photo);
+      return {
+        id: photo.id,
+        title: photo.title,
+        sport: photo.category,
+        category: categorySlugs[photo.category] || "cricket",
+        src: url,
+        full: url,
+        altText: photo.alt_text || photo.title
+      };
+    });
+  state.photoAssets = [...state.photoAssets, ...extraGalleryPhotos];
+}
 function showToast(message) {
   const toast = $("#toast");
   toast.textContent = message;
@@ -260,7 +354,10 @@ function getBookingKey() {
 
 async function syncBookingsFromSupabase() {
   const db = getDb();
-  if (!db) return;
+  if (!db) {
+    state.bookings = {};
+    return false;
+  }
   const { data, error } = await db
     .from("cricket_bookings")
     .select("booking_date, slot_id, slot_label, status")
@@ -268,12 +365,13 @@ async function syncBookingsFromSupabase() {
 
   if (error) {
     console.warn("Supabase booking sync failed:", error.message);
-    return;
+    showToast("Could not load live cricket availability. Please refresh and try again.");
+    return false;
   }
 
   state.bookings = fromLocalBookings(data || []);
-  localStorage.setItem("mascCricketBookings", JSON.stringify(state.bookings));
   renderSlots();
+  return true;
 }
 
 function renderSlots() {
@@ -347,29 +445,41 @@ function initBooking() {
     };
 
     const db = getDb();
-    if (db) {
-      const { error } = await db.from("cricket_bookings").insert({
+    if (!db) {
+      showToast("Booking is unavailable because the database is not connected.");
+      return;
+    }
+
+    const submitButton = form.querySelector("button[type='submit']");
+    submitButton.disabled = true;
+    let error;
+    try {
+      ({ error } = await db.from("cricket_bookings").insert({
         booking_date: key,
         slot_id: state.selectedSlot,
         slot_label: slotButton.dataset.label,
         name: booking.name,
         phone: booking.phone
-      });
+      }));
+    } catch (requestError) {
+      showToast(`Booking could not be submitted: ${requestError.message || "Please try again."}`);
+      return;
+    } finally {
+      submitButton.disabled = false;
+    }
 
-      if (error) {
-        if (error.code === "23505") {
-          showToast("This slot is already booked in database. Please choose another slot.");
-          await syncBookingsFromSupabase();
-          return;
-        }
-        showToast(`Supabase error: ${error.message}`);
+    if (error) {
+      if (error.code === "23505") {
+        showToast("This slot is already booked in database. Please choose another slot.");
+        await syncBookingsFromSupabase();
         return;
       }
+      showToast(`Supabase error: ${error.message}`);
+      return;
     }
 
     state.bookings[key][state.selectedSlot] = booking;
 
-    localStorage.setItem("mascCricketBookings", JSON.stringify(state.bookings));
     $("#bookingSummary").textContent = `Booking confirmed for ${slotButton.dataset.label}.`;
     showToast(`Success! Cricket slot booked for ${slotButton.dataset.label}.`);
     state.selectedSlot = null;
@@ -381,23 +491,23 @@ function initBooking() {
 
 async function initNews() {
   const db = getDb();
-  const savedNews = safeJsonParse(localStorage.getItem("mascAdminNews"), null);
-  let news = savedNews || [
-    { sport: "Cricket", copy: "Net practice slots extended for evening batches with focused bowling machine drills.", createdAt: new Date().toISOString() },
-    { sport: "Swimming", copy: "Morning endurance sessions now include timed lap tracking and stroke correction notes.", createdAt: new Date(Date.now() - 86400000).toISOString() },
-    { sport: "Rifle", copy: "Precision week starts with stance stability workshops and target grouping analysis.", createdAt: new Date(Date.now() - 172800000).toISOString() },
-    { sport: "Skating", copy: "Speed skating drills updated with corner control, sprint starts, and safety checks.", createdAt: new Date(Date.now() - 259200000).toISOString() }
-  ];
+  let news = [];
   if (db) {
     const { data, error } = await db
       .from("news_updates")
       .select("sport, copy, created_at")
       .order("created_at", { ascending: false });
-    if (!error && data?.length) {
+    if (error) {
+      showToast("Could not load news updates from the database.");
+    } else {
       news = data.map((item) => ({ sport: item.sport, copy: item.copy, createdAt: item.created_at }));
     }
   }
   const wrapper = $("#newsWrapper");
+  if (!news.length) {
+    wrapper.innerHTML = '<p class="news-empty">No news updates yet. Please check back soon.</p>';
+    return;
+  }
   wrapper.innerHTML = news.map((item) => {
     const date = new Date(item.createdAt || Date.now());
     return `
@@ -414,17 +524,17 @@ async function initNews() {
 
 function getFilteredGallery() {
   return state.galleryFilter === "all"
-    ? galleryImages
-    : galleryImages.filter((item) => item.category === state.galleryFilter);
+    ? state.photoAssets
+    : state.photoAssets.filter((item) => item.category === state.galleryFilter);
 }
 
 function renderGallery() {
   const grid = $("#galleryGrid");
   state.galleryImages = getFilteredGallery();
   grid.innerHTML = state.galleryImages.map((item, index) => `
-    <button class="gallery-item ${item.shape || ""}" data-index="${index}" data-category="${item.category}" data-label="${item.title}" aria-label="Open ${item.title}">
-      <img loading="lazy" decoding="async" width="720" height="560" src="${item.src}" alt="${item.title}" />
-      <span>${item.sport}</span>
+    <button class="gallery-item ${escapeHtml(item.shape || "")}" data-index="${index}" data-category="${escapeHtml(item.category)}" data-label="${escapeHtml(item.title)}" aria-label="Open ${escapeHtml(item.title)}">
+      <img loading="lazy" decoding="async" width="720" height="560" src="${escapeHtml(item.src)}" alt="${escapeHtml(item.altText || item.title)}" />
+      <span>${escapeHtml(item.sport)}</span>
     </button>
   `).join("");
 
@@ -468,7 +578,7 @@ function updateLightbox(direction = 1) {
   image.classList.add(direction > 0 ? "from-next" : "from-prev");
   window.setTimeout(() => {
     image.src = item.full;
-    image.alt = item.title;
+    image.alt = item.altText || item.title;
     caption.textContent = `${item.sport} - ${item.title}`;
     counter.textContent = `${state.lightboxIndex + 1} / ${images.length}`;
     image.classList.remove("from-next", "from-prev");
@@ -756,49 +866,65 @@ function initForms() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
-    const admission = {
-      id: `ADM-${Date.now()}`,
-      fullName: data.fullName,
-      fatherName: data.fatherName,
-      email: data.email,
-      phone: data.phone,
-      age: data.age,
-      gender: data.gender,
-      address: data.address,
-      sport: data.sport,
-      experience: data.experience,
-      photoName: data.photo?.name || "Uploaded",
-      status: "New",
-      createdAt: new Date().toISOString()
-    };
-
+    const photo = data.photo;
+    if (!(photo instanceof File) || !photo.size) {
+      showToast("Please choose a photo to upload.");
+      return;
+    }
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(photo.type) || photo.size > 5 * 1024 * 1024) {
+      showToast("Choose a JPG, PNG, or WebP photo up to 5 MB.");
+      return;
+    }
     const db = getDb();
-    if (db) {
-      const { error } = await db.from("admissions").insert({
-        full_name: admission.fullName,
-        father_name: admission.fatherName,
-        email: admission.email,
-        phone: admission.phone,
-        age: Number(admission.age),
-        gender: admission.gender,
-        address: admission.address,
-        sport: admission.sport,
-        experience: admission.experience,
-        photo_name: admission.photoName,
-        status: admission.status
+    if (!db) {
+      showToast("Admission is unavailable because the database is not connected.");
+      return;
+    }
+    const submitButton = form.querySelector("button[type='submit']");
+    submitButton.disabled = true;
+    const extension = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" })[photo.type];
+    const photoPath = `${crypto.randomUUID()}.${extension}`;
+    let photoUploaded = false;
+    try {
+      const { error: uploadError } = await db.storage.from("admission-photos").upload(photoPath, photo, {
+        contentType: photo.type,
+        cacheControl: "3600",
+        upsert: false
       });
-
-      if (error) {
-        showToast(`Supabase error: ${error.message}`);
+      if (uploadError) {
+        showToast(`Photo upload failed: ${uploadError.message}`);
         return;
       }
-    }
+      photoUploaded = true;
 
-    const admissions = safeJsonParse(localStorage.getItem("mascAdmissions"), []);
-    admissions.unshift(admission);
-    localStorage.setItem("mascAdmissions", JSON.stringify(admissions));
-    showToast("Admission form submitted successfully. Our team will contact you shortly.");
-    form.reset();
+      const { error } = await db.from("admissions").insert({
+        full_name: data.fullName,
+        father_name: data.fatherName,
+        email: data.email,
+        phone: data.phone,
+        age: Number(data.age),
+        gender: data.gender,
+        address: data.address,
+        sport: data.sport,
+        experience: data.experience,
+        photo_name: photoPath,
+        status: "New"
+      });
+      if (error) {
+        await db.storage.from("admission-photos").remove([photoPath]);
+        showToast(`Admission could not be saved: ${error.message}`);
+        return;
+      }
+
+      showToast("Admission form submitted successfully. Our team will contact you shortly.");
+      form.reset();
+    } catch (error) {
+      if (photoUploaded) await db.storage.from("admission-photos").remove([photoPath]);
+      showToast(`Admission could not be submitted: ${error.message || "Please try again."}`);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   $("#contactForm").addEventListener("submit", async (event) => {
@@ -815,25 +941,31 @@ function initForms() {
     };
 
     const db = getDb();
-    if (db) {
+    if (!db) {
+      showToast("Contact form is unavailable because the database is not connected.");
+      return;
+    }
+    const submitButton = form.querySelector("button[type='submit']");
+    submitButton.disabled = true;
+    try {
       const { error } = await db.from("contact_messages").insert({
         name: message.name,
         email: message.email,
         message: message.message,
         status: message.status
       });
-
       if (error) {
-        showToast(`Supabase error: ${error.message}`);
+        showToast(`Message could not be saved: ${error.message}`);
         return;
       }
-    }
 
-    const messages = safeJsonParse(localStorage.getItem("mascContactMessages"), []);
-    messages.unshift(message);
-    localStorage.setItem("mascContactMessages", JSON.stringify(messages));
-    showToast("Message sent successfully. Thank you for contacting us.");
-    form.reset();
+      showToast("Message sent successfully. Thank you for contacting us.");
+      form.reset();
+    } catch (error) {
+      showToast(`Message could not be sent: ${error.message || "Please try again."}`);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
 
@@ -909,7 +1041,8 @@ function hideLoader() {
 window.addEventListener("load", hideLoader);
 window.setTimeout(hideLoader, 1300);
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadWebsitePhotos();
   initGallery();
   initNews().then(() => {
     initIcons();
@@ -926,3 +1059,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initBooking();
   initForms();
 });
+

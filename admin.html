@@ -21,7 +21,8 @@
       <a href="#bookings"><i data-lucide="calendar-check"></i>Bookings</a>
       <a href="#admissions"><i data-lucide="clipboard-list"></i>Admissions</a>
       <a href="#news"><i data-lucide="newspaper"></i>News</a>
-      <a href="#gallery"><i data-lucide="images"></i>Gallery</a>
+      <a href="#contacts"><i data-lucide="messages-square"></i>Messages</a>
+      <a href="#gallery"><i data-lucide="images"></i>Website Photos</a>
       <a href="#settings"><i data-lucide="settings"></i>Settings</a>
     </nav>
     <a class="view-site" href="index.html"><i data-lucide="external-link"></i>View Website</a>
@@ -108,7 +109,7 @@
       </div>
       <div class="table-card">
         <table>
-          <thead><tr><th>Name</th><th>Sport</th><th>Phone</th><th>Age</th><th>Status</th><th>Date</th></tr></thead>
+          <thead><tr><th>Name</th><th>Sport</th><th>Phone</th><th>Age</th><th>Photo</th><th>Status</th><th>Date</th></tr></thead>
           <tbody id="admissionRows"></tbody>
         </table>
       </div>
@@ -143,15 +144,47 @@
     <section class="panel-section" id="gallery">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Gallery Health</p>
-          <h2>Sports Gallery Status</h2>
+          <p class="eyebrow">Website media</p>
+          <h2>Gallery Photos</h2>
         </div>
+        <span class="photo-count" id="photoCount">Loading photos…</span>
       </div>
-      <div class="gallery-status">
-        <article><strong>Cricket</strong><span>5 Images Active</span></article>
-        <article><strong>Swimming</strong><span>5 Images Active</span></article>
-        <article><strong>Rifle Shooting</strong><span>5 Images Active</span></article>
-        <article><strong>Skating</strong><span>5 Images Active</span></article>
+      <p class="muted photo-manager-copy">Replace a photo below or add a new image to the website gallery. Changes are saved to the website automatically.</p>
+      <form class="new-photo-form" id="newPhotoForm">
+        <div class="new-photo-heading">
+          <p class="eyebrow">Add image</p>
+          <h3>Upload a gallery photo</h3>
+          <p class="muted">JPG, PNG, or WebP · up to 5 MB</p>
+        </div>
+        <label>Photo title
+          <input id="newPhotoTitle" type="text" maxlength="120" placeholder="e.g. Evening cricket practice" required />
+        </label>
+        <label>Sport
+          <select id="newPhotoCategory" required>
+            <option value="Cricket">Cricket</option>
+            <option value="Swimming">Swimming</option>
+            <option value="Rifle Shooting">Rifle Shooting</option>
+            <option value="Skating">Skating</option>
+          </select>
+        </label>
+        <label>Choose photo
+          <input id="newPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" required />
+        </label>
+        <button class="btn primary" id="addPhotoButton" type="submit"><i data-lucide="upload"></i>Add to Gallery</button>
+      </form>
+      <div class="photo-toolbar">
+        <label for="photoFilter">Show photos</label>
+        <select id="photoFilter">
+          <option value="all">All photos</option>
+          <option value="Brand">Logo</option>
+          <option value="Cricket">Cricket</option>
+          <option value="Swimming">Swimming</option>
+          <option value="Rifle Shooting">Rifle Shooting</option>
+          <option value="Skating">Skating</option>
+        </select>
+      </div>
+      <div class="photo-grid" id="photoGrid" aria-live="polite">
+        <div class="glass-card photo-empty">Loading website photos…</div>
       </div>
     </section>
 
@@ -176,3 +209,4 @@
   <script src="admin.js" defer></script>
 </body>
 </html>
+

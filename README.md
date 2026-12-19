@@ -1,5 +1,10 @@
-﻿# Maa Anusuiya Sports Complex
+# Maa Anusuiya Sports Complex
 
-Premium responsive sports academy website with Supabase-backed admission, cricket booking, contact, news, and admin panel features.
+Responsive sports academy website with Supabase-backed admission, cricket booking, contact, news, and admin photo management.
 
-Open \\index.html\\ for the website and \\dmin.html\\ for the admin panel.
+- Website: open `index.html`.
+- Admin login: open `admin-login.html`.
+- Photo manager: in the admin dashboard, choose **Website Photos** to replace the logo, sports-card photos, and gallery photos.
+
+See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for the backend setup and access policies.
+

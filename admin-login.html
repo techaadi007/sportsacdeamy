@@ -24,7 +24,7 @@
       </div>
       <form class="login-form" id="adminLoginForm">
         <label>Email
-          <input type="email" id="adminEmail" value="maaanusiyasportscomplex007@gmail.com" autocomplete="username" readonly required />
+          <input type="email" id="adminEmail" autocomplete="username" readonly required />
         </label>
         <label>Password
           <div class="password-field">
@@ -33,6 +33,17 @@
           </div>
         </label>
         <button class="btn primary" type="submit"><i data-lucide="log-in"></i>Login</button>
+        <button class="text-btn" id="forgotPassword" type="button">Forgot password?</button>
+      </form>
+      <form class="login-form" id="recoveryForm" hidden>
+        <label>New password
+          <input type="password" id="newAdminPassword" autocomplete="new-password" minlength="14" required />
+        </label>
+        <label>Confirm new password
+          <input type="password" id="confirmAdminPassword" autocomplete="new-password" minlength="14" required />
+        </label>
+        <p class="muted">Use at least 14 characters with uppercase, lowercase, a number, and a symbol.</p>
+        <button class="btn primary" type="submit">Update password</button>
       </form>
       <a class="view-site login-site-link" href="index.html"><i data-lucide="external-link"></i>Back to Website</a>
     </section>
@@ -44,3 +55,4 @@
   <script src="admin-login.js" defer></script>
 </body>
 </html>
+
